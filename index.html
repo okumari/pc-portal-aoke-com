@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>澳客 · 用途与场景速览</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f7f5f0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.7;
+      color: #2e2c2a;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fefcf8;
+      padding: 2.5rem 2rem;
+      border-radius: 28px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.03), 0 0 0 1px rgba(0,0,0,0.02);
+    }
+
+    /* 主视觉 */
+    .hero {
+      text-align: center;
+      padding: 1.2rem 0 2rem;
+      border-bottom: 1px solid #e5dfd6;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 550;
+      letter-spacing: -0.01em;
+      color: #1d1b19;
+    }
+
+    .hero .sub {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 1rem;
+      color: #6b6560;
+      background: #ece8e2;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-weight: 400;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #3f3b37;
+      font-size: 1.05rem;
+    }
+
+    /* 用途卡片区域 —— 三列卡片 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: #faf8f4;
+      border-radius: 20px;
+      padding: 1.8rem 1.2rem 1.5rem;
+      border: 1px solid #e8e2d9;
+      transition: box-shadow 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .card .emoji-badge {
+      display: inline-block;
+      background: #dad3c9;
+      color: #1f1d1a;
+      font-size: 1.3rem;
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+      text-align: center;
+      border-radius: 14px;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 550;
+      margin-bottom: 0.3rem;
+      color: #1f1d1a;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #4b4742;
+    }
+
+    /* 引用块 / 提示框 */
+    .insight-box {
+      background: #f2efe9;
+      border-left: 5px solid #b7ab9c;
+      padding: 1.2rem 1.6rem;
+      border-radius: 12px;
+      margin: 2rem 0 1.8rem;
+      font-style: normal;
+    }
+
+    .insight-box strong {
+      display: block;
+      font-weight: 550;
+      margin-bottom: 0.3rem;
+      color: #1d1b19;
+    }
+
+    .insight-box p {
+      margin: 0.2rem 0;
+      color: #3f3b37;
+    }
+
+    /* 适合人群区块 —— 小标签列表 */
+    .audience-wrap {
+      margin: 2rem 0 2.2rem;
+    }
+
+    .audience-wrap h2 {
+      font-size: 1.3rem;
+      font-weight: 530;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.8rem;
+      color: #1f1d1a;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1rem;
+    }
+
+    .tag-list span {
+      background: #edebe5;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: #383430;
+      border: 1px solid #dbd4ca;
+    }
+
+    /* 自然链接段落 */
+    .link-paragraph {
+      background: #f8f5ef;
+      padding: 1.6rem 1.8rem;
+      border-radius: 24px;
+      margin: 2rem 0 1.8rem;
+      border: 1px solid #e4ddd3;
+    }
+
+    .link-paragraph p {
+      font-size: 1rem;
+      color: #2e2c2a;
+      margin: 0.2rem 0;
+    }
+
+    .link-paragraph a {
+      color: #2d5a6b;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #9bb7c2;
+    }
+
+    .link-paragraph a:hover {
+      border-bottom: 2px solid #2d5a6b;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      margin: 2rem 0 1.2rem;
+      border-top: 1px solid #e5dfd6;
+      padding-top: 1.6rem;
+    }
+
+    .faq-mini h2 {
+      font-size: 1.15rem;
+      font-weight: 530;
+      margin-bottom: 0.5rem;
+      color: #1d1b19;
+    }
+
+    .faq-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed #e0d9cf;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #2b2824;
+    }
+
+    .faq-a {
+      color: #4f4a44;
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+      padding-left: 0.5rem;
+    }
+
+    /* 脚注 */
+    .footer-note {
+      margin-top: 2.8rem;
+      font-size: 0.85rem;
+      color: #7e7770;
+      text-align: center;
+      border-top: 1px solid #ece7e0;
+      padding-top: 1.5rem;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 600px) {
+      .page { padding: 1.8rem 1.2rem; }
+      .hero h1 { font-size: 1.9rem; }
+      .card-grid { gap: 1rem; }
+      .link-paragraph { padding: 1.2rem 1.2rem; }
+    }
+
+    @media (max-width: 420px) {
+      .hero .sub { font-size: 0.9rem; }
+      .card { padding: 1.2rem 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 主视觉 -->
+  <div class="hero">
+    <h1>澳客</h1>
+    <span class="sub">一个网站 · 多种用途</span>
+    <p>打开页面第一眼，就能判断它是否对你有用。以下是围绕 <strong>澳客</strong> 整理的信息速览——不绕弯子，只看功能与场景。</p>
+  </div>
+
+  <!-- 用途卡片：三块核心功能 -->
+  <div class="card-grid">
+    <div class="card">
+      <div class="emoji-badge">🔍</div>
+      <h3>信息聚合</h3>
+      <p>集中展示关键数据与动态，省去在多个页面之间跳转的时间。适合日常快速浏览。</p>
+    </div>
+    <div class="card">
+      <div class="emoji-badge">🧩</div>
+      <h3>工具模块</h3>
+      <p>提供轻量级的在线辅助功能，无需额外安装软件，即开即用，解决具体小问题。</p>
+    </div>
+    <div class="card">
+      <div class="emoji-badge">📎</div>
+      <h3>内容索引</h3>
+      <p>把分散的资源或参考信息整理成清晰的目录结构，查找效率明显提升。</p>
+    </div>
+  </div>
+
+  <!-- 引用块 / 提示框 (强调实用面) -->
+  <div class="insight-box">
+    <strong>💡 日常使用提示</strong>
+    <p>不必把「澳客」想象成一个必须从头学起的复杂平台。多数人第一次打开就能直接找到自己需要的板块，剩下的只是点开看看。</p>
+    <p>如果你习惯了在浏览器书签里存一堆网站，或许这一个就能覆盖好几样日常需求。</p>
+  </div>
+
+  <!-- 适合人群 (以标签形式呈现, 更自然) -->
+  <div class="audience-wrap">
+    <h2>适合谁用？</h2>
+    <div class="tag-list">
+      <span>信息收集者</span>
+      <span>日常工具用户</span>
+      <span>轻度研究参考</span>
+      <span>想减少标签页的人</span>
+      <span>偏好一站式入口</span>
+      <span>对效率有要求</span>
+    </div>
+  </div>
+
+  <!-- 自然链接段落（关键：a标签文本严格为“澳客”） -->
+  <div class="link-paragraph">
+    <p>如果你打算快速了解它的实际面貌，可以直接进入 <a href="https://pc-portal-aoke.com">澳客</a> 看一眼布局和分类。很多人第一次打开之后，会发现自己想要的功能正好就在首页上。</p>
+    <p>不复杂、不炫技，就是一个踏实的工具型站点。把它加入书签也许能省下以后不少搜索时间。</p>
+  </div>
+
+  <!-- FAQ 摘要（轻量级，只选两个常见问题） -->
+  <div class="faq-mini">
+    <h2>快速了解 · 两个常见疑问</h2>
+    <div class="faq-item">
+      <div class="faq-q">问：这个网站主要是干什么的？</div>
+      <div class="faq-a">它更像一个信息与工具集合页，不局限于单一功能。首页直接列出常用板块，你可以根据当前需要选择使用。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">问：需要注册或登录才能用吗？</div>
+      <div class="faq-a">大部分内容无需注册即可浏览。部分辅助功能可能会提示登录，但整体门槛很低。</div>
+    </div>
+  </div>
+
+  <!-- 底部留白 -->
+  <div class="footer-note">
+    基于实际用途整理 · 页面信息仅供参考
+  </div>
+</div>
+</body>
+</html>
